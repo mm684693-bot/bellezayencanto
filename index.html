@@ -410,8 +410,8 @@ footer {
 
         <p class="aviso">
             <strong>Horarios de atención:</strong><br>
-            Lunes a domingo: 9:00 a. m. a 7:00 p. m.<br>
-            Última hora para iniciar una cita: 7:00 p. m.<br>
+            Lunes a domingo: 9:00 a. m. a 9:00 p. m.<br>
+            Última hora para iniciar una cita: 9:00 p. m.<br>
             No atendemos días festivos.
         </p>
 
@@ -691,7 +691,7 @@ function horaTexto(minuto) {
 
 function horaAMinutos(texto) {
 
-    for(let m=540;m<=1140;m+=60) {
+    for(let m=540;m<=1260;m+=60) {
 
         if(horaTexto(m)===texto) return m;
     }
@@ -810,12 +810,12 @@ function fechaValida(fecha) {
 
 // Todos los días:
 // Primera cita: 9:00 a. m.
-// Última cita: 7:00 p. m.
-// Los servicios pueden terminar después de las 7:00 p. m.
+// Última cita: 9:00 p. m.
+// Los servicios pueden terminar después de las 9:00 p. m.
 // No se permiten reservas que pasen de medianoche.
 
 function horaCierre(fecha) {
-    return 1140;
+    return 1260;
 }
 
 function horarioPermitido(fecha,inicio,duracion) {
@@ -1055,7 +1055,7 @@ async function consultarHorarios() {
 
         const cierre = horaCierre(fecha);
 
-        // Incluye las 7:00 p. m. como hora de inicio.
+        // Incluye las 9:00 p. m. como hora de inicio.
 
         for(
             let inicio=540;
@@ -1063,46 +1063,21 @@ async function consultarHorarios() {
             inicio+=60
         ) {
 
-            if(!horarioPermitido(fecha,inicio,duracion)) {
-                continue;
+            let disponible = horarioPermitido(fecha,inicio,duracion)
+                && (fecha>ahora.fecha || (fecha===ahora.fecha && inicio>ahora.minuto));
+
+            for(let minuto=inicio; disponible && minuto<inicio+duracion; minuto+=15) {
+                if(ocupados.has(minuto)) disponible=false;
             }
 
-            if(fecha<ahora.fecha) continue;
-
-            if(
-                fecha===ahora.fecha
-                && inicio<=ahora.minuto
-            ) continue;
-
-            let disponible = true;
-
-            for(
-                let minuto=inicio;
-                minuto<inicio+duracion;
-                minuto+=15
-            ) {
-
-                if(ocupados.has(minuto)) {
-
-                    disponible=false;
-                    break;
-                }
-            }
-
-            if(disponible) {
-
-                const texto=horaTexto(inicio);
-
-                horariosValidos.add(texto);
-
-                campoHora.add(
-                    new Option(texto,texto)
-                );
-            }
+            const texto=horaTexto(inicio);
+            const opcion=new Option(disponible ? texto : texto+" — No disponible",texto);
+            opcion.disabled=!disponible;
+            campoHora.add(opcion);
+            if(disponible) horariosValidos.add(texto);
         }
 
-        campoHora.disabled =
-            horariosValidos.size===0;
+        campoHora.disabled = false;
 
         aviso.textContent =
             horariosValidos.size
