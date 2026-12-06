@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -283,6 +284,51 @@ footer {
     border-radius:14px;
     margin:12px 0;
 }
+
+/* AVISO DEL ABONO */
+
+.aviso-abono {
+    background:#24151e;
+    border:1px solid var(--dorado);
+    border-radius:16px;
+    padding:16px;
+    margin:18px 0;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.aviso-abono h3 {
+    text-align:center;
+    margin-top:0;
+    font-size:16px;
+}
+
+.numero-nequi {
+    text-align:center;
+    color:var(--dorado);
+    font-size:27px;
+    font-weight:bold;
+    margin:12px 0;
+}
+
+.boton-comprobante {
+    display:block;
+    background:#25D366;
+    color:#082c16;
+    text-align:center;
+    text-decoration:none;
+    padding:14px;
+    border-radius:12px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.gracias-abono {
+    text-align:center;
+    color:#ef75a4;
+    margin-bottom:0;
+}
+
 </style>
 </head>
 
@@ -429,6 +475,55 @@ footer {
                 <option>Transferencia bancaria</option>
             </select>
         </label>
+
+        <!-- INFORMACIÓN DEL ABONO DEL 50% -->
+
+        <div class="aviso-abono">
+
+            <h3>
+                ✦ IMPORTANTE PARA AGENDAR TU CITA ✦
+            </h3>
+
+            <p>
+                Para confirmar tu cita, debes realizar un
+                abono del
+                <strong style="color:#D8B451;">50%</strong>
+                del valor total de los servicios seleccionados.
+            </p>
+
+            <p style="text-align:center;">
+                Realiza tu abono por Nequi al número:
+            </p>
+
+            <div class="numero-nequi">
+                317 033 9527
+            </div>
+
+            <p>
+                Una vez realizado el abono, envía el
+                comprobante de pago por WhatsApp al mismo
+                número para confirmar tu agendamiento.
+            </p>
+
+            <p>
+                El 50% restante lo podrás cancelar
+                el día de tu cita.
+            </p>
+
+            <a class="boton-comprobante"
+               href="https://wa.me/573170339527"
+               target="_blank"
+               rel="noopener noreferrer">
+                ENVIAR COMPROBANTE POR WHATSAPP
+            </a>
+
+            <p class="gracias-abono">
+                ¡Gracias por elegir Belleza y Encanto! 💕
+            </p>
+
+        </div>
+
+        <!-- FIN DEL AVISO DEL ABONO -->
 
         <p class="aviso">
             Tus datos serán utilizados para gestionar
