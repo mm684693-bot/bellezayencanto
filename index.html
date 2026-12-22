@@ -443,7 +443,7 @@ footer {
 
         <p class="aviso">
             <strong>Horarios de atención:</strong><br>
-            Lunes a domingo: 9:00 a. m. a 9:00 p. m.<br>
+            Lunes a domingo: 7:00 a. m. a 9:00 p. m.<br>
             Última hora para iniciar una cita: 9:00 p. m.<br>
             También atendemos días festivos.
         </p>
@@ -768,7 +768,7 @@ function horaTexto(minuto) {
 
 function horaAMinutos(texto) {
 
-    for(let m=540;m<=1260;m+=60) {
+    for(let m=420;m<=1260;m+=60) {
 
         if(horaTexto(m)===texto) return m;
     }
@@ -885,7 +885,7 @@ function fechaValida(fecha) {
 }
 
 // Todos los días:
-// Primera cita: 9:00 a. m.
+// Primera cita: 7:00 a. m.
 // Última cita: 9:00 p. m.
 // Los servicios pueden terminar después de las 9:00 p. m.
 // No se permiten reservas que pasen de medianoche.
@@ -898,7 +898,7 @@ function horarioPermitido(fecha,inicio,duracion) {
 
     return Number.isInteger(inicio)
         && Number.isInteger(duracion)
-        && inicio>=540
+        && inicio>=420
         && inicio<=horaCierre(fecha)
         && inicio%60===0
         && duracion>0
@@ -1134,7 +1134,7 @@ async function consultarHorarios() {
         // Incluye las 9:00 p. m. como hora de inicio.
 
         for(
-            let inicio=540;
+            let inicio=420;
             inicio<=cierre;
             inicio+=60
         ) {
